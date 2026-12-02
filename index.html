@@ -12,16 +12,17 @@
 <body>
 <header>
   <a class="brand" href="./"><img src="assets/armstrong.webp" alt="">Armstrong Concept</a>
-  <span class="edition">The Streetwear Edit</span>
+  <span class="edition">The Streetwear Edit <span class="edition-divider">/</span> Lookbook</span>
   <button id="bag-button" class="outline" type="button">Bag <span id="count">0</span></button>
 </header>
 <main>
   <section class="stage" aria-label="Streetwear lookbook">
-    <div class="intro"><p class="label">Collection 01 · Lagos</p><h1>Try the look.</h1><p>Pick a model to explore the outfit.</p></div>
+    <div class="intro"><p class="label">Armstrong Concept / Collection 01</p><h1>Try the look.</h1><p>Five looks, styled head to toe. Select a model to see the pieces.</p></div>
     <div id="models" class="models"></div>
     <div class="rail">
       <button id="previous" class="arrow" type="button" aria-label="Previous look">←</button>
       <div id="dots" class="dots" aria-label="Choose a look"></div>
+      <button id="pause" class="arrow" type="button" aria-label="Pause carousel">Ⅱ</button>
       <button id="next" class="arrow" type="button" aria-label="Next look">→</button>
     </div>
     <div class="caption"><span id="look-number"></span><strong id="look-name"></strong><button id="shop" type="button">Shop this look ↗</button></div>

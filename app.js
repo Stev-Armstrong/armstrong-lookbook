@@ -18,6 +18,9 @@ try {
 } catch {}
 let toastTimer;
 let startX;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let playing = !reducedMotion.matches;
+let carouselTimer;
 
 const models = looks.map((look, index) => {
   const button = document.createElement('button');
@@ -35,6 +38,7 @@ const models = looks.map((look, index) => {
 const dots = looks.map((look, index) => {
   const button = document.createElement('button');
   button.className = 'dot';
+  button.innerHTML = '<span>0' + (index + 1) + '</span><strong>' + look.name + '</strong>';
   button.type = 'button';
   button.setAttribute('aria-label', 'Select ' + look.name);
   button.onclick = () => selectLook(index);
@@ -51,15 +55,35 @@ function selectLook(index) {
   models.forEach((button, i) => {
     const offset = (i - current + 7) % 5 - 2;
     button.style.setProperty('--offset', offset);
-    button.style.setProperty('--scale', 1 - Math.abs(offset) * .10);
-    button.style.setProperty('--opacity', 1 - Math.abs(offset) * .18);
+    button.style.setProperty('--scale', 1 - Math.abs(offset) * .13);
+    button.style.setProperty('--opacity', 1 - Math.abs(offset) * .14);
     button.style.setProperty('--depth', 5 - Math.abs(offset));
     button.setAttribute('aria-current', i === current);
     button.tabIndex = expanded && i !== current ? -1 : 0;
     dots[i].setAttribute('aria-current', i === current);
   });
   if (expanded) renderPieces(look);
+  scheduleCarousel();
 }
+
+function scheduleCarousel() {
+  clearTimeout(carouselTimer);
+  $('pause').textContent = playing ? 'Ⅱ' : '▶';
+  $('pause').setAttribute('aria-label', playing ? 'Pause carousel' : 'Play carousel');
+  if (playing && $('detail').hidden && !$('bag').open && !document.hidden) {
+    carouselTimer = setTimeout(() => selectLook(current + 1), 5200);
+  }
+}
+
+$('pause').onclick = () => {
+  playing = !playing;
+  scheduleCarousel();
+};
+reducedMotion.addEventListener('change', event => {
+  playing = !event.matches;
+  scheduleCarousel();
+});
+document.addEventListener('visibilitychange', scheduleCarousel);
 
 function renderPieces(look) {
   $('detail-title').textContent = look.name;
@@ -142,7 +166,9 @@ $('add-all').onclick = () => addPieces([0,1,2]);
 $('bag-button').onclick = () => {
   $('order-status').textContent = 'Demo only. No payment or order is processed.';
   $('bag').showModal();
+  scheduleCarousel();
 };
+$('bag').addEventListener('close', scheduleCarousel);
 $('bag-items').onclick = event => {
   const button = event.target.closest('[data-remove]');
   if (!button) return;

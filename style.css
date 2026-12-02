@@ -55,3 +55,54 @@ dialog::backdrop{background:#18142980}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;border-radius:100px;z-index:8;width:max-content;max-width:92vw;margin:0}
 @media(max-width:760px){main{display:block}.edition{display:none}.detail{width:auto;border-left:0;border-top:1px solid var(--line);padding:18px 4vw}.stage.open .models{height:clamp(310px,48svh,440px)}.model{width:150px}.caption{padding-block:12px}.intro{padding-top:25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Runway view */
+:root{background:#f7f7f6;--line:#d9d9d7;--purple:#4b33bb}
+header{height:64px;min-height:64px;padding:10px 3vw;background:#fafaf9}
+.brand{font-size:17px;letter-spacing:-.025em}
+.brand img{width:34px;height:34px}
+.edition-divider{padding:0 12px;color:#a19da8}
+main{position:relative;min-height:0;height:calc(100svh - 64px);min-height:560px;display:block;overflow:hidden}
+.stage{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-content:stretch;background:radial-gradient(ellipse at 50% 79%,#fff 4%,#f1f1f0 55%,#e7e7e6 100%);transition:width .65s cubic-bezier(.22,.8,.24,1);width:100%}
+.intro{padding:clamp(16px,3vw,38px) 3vw 0;transition:opacity .25s}
+.intro .label{font-size:9px}
+h1{font-size:clamp(36px,4vw,66px);font-weight:500;letter-spacing:-.071em;margin:9px 0 7px}
+.intro>p:last-child{font-size:12px}
+.models{min-height:0;height:auto;overflow:visible;align-self:stretch;isolation:isolate}
+.model{width:clamp(128px,21%,340px);left:50%;top:auto;bottom:0;transform-origin:center 95%;transform:translateX(calc(-50% + var(--offset) * clamp(110px,19vw,310px))) scale(var(--scale));transition:transform .85s cubic-bezier(.2,.72,.23,1),opacity .55s,filter .55s;filter:blur(2px)}
+.model[aria-current=true]{filter:none}
+.model img{mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);filter:brightness(1.08) contrast(1.04)}
+.model:not([aria-current=true]) img{filter:brightness(1.08) contrast(1.04) saturate(.75)}
+.rail{position:relative;z-index:2;justify-content:flex-start;margin:0;padding:9px 3vw;border-top:1px solid var(--line);gap:10px}
+.rail .arrow{border:0;border-radius:0}
+#pause{margin-left:auto;font-size:16px}
+.dots{gap:5px}
+.dot{width:30px;height:33px;padding:2px 0;display:flex;flex-wrap:wrap;align-content:center;gap:3px;white-space:nowrap;font-size:9px;text-align:left;transition:width .45s;overflow:hidden}
+.dot::before{width:100%;height:1px}
+.dot strong{display:none;font-weight:500}
+.dot[aria-current=true]{width:112px;color:var(--purple)}
+.dot[aria-current=true]::before{height:2px}
+.dot[aria-current=true] strong{display:inline}
+.caption{padding:5px 3vw 10px;font-size:11px;border-top:0;z-index:2}
+.detail{position:absolute;z-index:5;right:0;top:0;height:100%;width:min(38%,430px);overflow:auto;background:#f8f8f7;padding:20px 24px;border-radius:0;animation:reveal .55s cubic-bezier(.22,.8,.24,1) both}
+.detail h2{font-size:clamp(23px,2.75vw,40px);font-weight:500;margin:6px 0 18px}
+.stage.open{width:calc(100% - min(38%,430px))}
+.stage.open .intro{opacity:0}
+.stage.open .model[aria-current=true]{width:clamp(155px,38%,390px);transform:translateX(-50%) scale(1.16)}
+.stage.open .rail,.stage.open .caption{visibility:hidden}
+.stage.open .model:not([aria-current=true]){transform:translateX(calc(-50% + var(--offset) * 30vw)) scale(.67)}
+footer{display:none}
+@media(max-width:760px){
+  main{height:auto;min-height:0;overflow:visible}
+  .stage,.stage.open{width:100%;height:calc(100svh - 64px);min-height:480px}
+  .stage.open{height:60svh;min-height:375px}
+  .stage.open .intro{opacity:1}
+  .stage.open .rail,.stage.open .caption{display:none}
+  .stage.open .model[aria-current=true]{transform:translateX(-50%) scale(1)}
+  .stage.open .models{height:auto}
+  .detail{position:relative;width:100%;padding:15px 4vw}
+  .model{width:clamp(140px,38vw,215px)}
+  .rail{gap:4px}
+  .dot{width:19px}
+  .dot[aria-current=true]{width:88px}
+}

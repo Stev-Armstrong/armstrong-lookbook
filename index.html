@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeedf0">
+<title>Armstrong Concept | The Streetwear Edit</title>
+<link rel="icon" href="assets/armstrong.webp">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="assets/armstrong.webp" alt="">Armstrong Concept</a>
+  <span class="edition">The Streetwear Edit</span>
+  <button id="bag-button" class="outline" type="button">Bag <span id="count">0</span></button>
+</header>
+<main>
+  <section class="stage" aria-label="Streetwear lookbook">
+    <div class="intro"><p class="label">Collection 01 · Lagos</p><h1>Try the look.</h1><p>Pick a model to explore the outfit.</p></div>
+    <div id="models" class="models"></div>
+    <div class="rail">
+      <button id="previous" class="arrow" type="button" aria-label="Previous look">←</button>
+      <div id="dots" class="dots" aria-label="Choose a look"></div>
+      <button id="next" class="arrow" type="button" aria-label="Next look">→</button>
+    </div>
+    <div class="caption"><span id="look-number"></span><strong id="look-name"></strong><button id="shop" type="button">Shop this look ↗</button></div>
+  </section>
+  <aside id="detail" class="detail" aria-labelledby="detail-title" hidden>
+    <div class="panel-header"><p class="label">In this look</p><button id="close-look" class="arrow" type="button" aria-label="Close look">×</button></div>
+    <h2 id="detail-title"></h2>
+    <div id="pieces"></div>
+    <div class="panel-footer"><p class="total"><span>Complete the look</span><strong id="total"></strong></p><button id="add-all" class="solid" type="button">Add full look to bag →</button></div>
+  </aside>
+</main>
+<footer><span>Armstrong Concept</span><span>Editorial storefront demo</span></footer>
+<dialog id="bag">
+  <div class="panel-header"><h2>Your bag</h2><form method="dialog"><button class="arrow" aria-label="Close bag">×</button></form></div>
+  <div id="bag-items"></div>
+  <p class="total"><span>Subtotal</span><strong id="subtotal"></strong></p>
+  <button id="checkout" class="solid" type="button">Try demo checkout →</button>
+  <p id="order-status" role="status">Demo only. No payment or order is processed.</p>
+</dialog>
+<p id="toast" role="status" class="toast" hidden></p>
+</body>
+</html>
